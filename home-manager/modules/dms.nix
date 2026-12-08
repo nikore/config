@@ -5,8 +5,8 @@
   ...
 }:
 let
-  replacePam = package:
-    if config.lib ? pamShim then config.lib.pamShim.replacePam package else package;
+  replacePam =
+    package: if config.lib ? pamShim then config.lib.pamShim.replacePam package else package;
   dmsPkgs = inputs.dms.lib.buildDmsPkgs pkgs;
   dfilesPkgs = inputs.dfiles.lib.buildDfilesPkgs pkgs;
 in
@@ -240,6 +240,7 @@ in
         launcherLogoSizeOffset = 0;
         fontFamily = "Noto Sans";
         monoFontFamily = "JetBrainsMono Nerd Font Mono";
+        displayFontFamily = "Noto Sans Display";
         fontWeight = 400;
         fontScale = 1;
         notepadUseMonospace = true;

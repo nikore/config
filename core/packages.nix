@@ -17,7 +17,7 @@
     iotop
     dool
     nvme-cli
-    nvtopPackages.full
+    nvtop
     dnsutils
     inxi
     xrandr

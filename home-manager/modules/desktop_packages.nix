@@ -4,7 +4,18 @@
     _1password-gui
     cliphist
     darktable
-    discord
+    # shortcut: remove once the locked nixpkgs includes NixOS/nixpkgs#596428.
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        nativeBuildInputs = old.nativeBuildInputs ++ [ jq ];
+        postInstall = (old.postInstall or "") + ''
+          app="$out/opt/Discord"
+          jq --arg root "$app/modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+            "$app/resources/build_info.json" > build_info.json
+          install -m444 build_info.json "$app/resources/build_info.json"
+        '';
+      });
+    })
     dropbox-cli
     dconf
     filezilla
